@@ -1,0 +1,49 @@
+#ht-root { position: fixed; inset: 0; z-index: 200; pointer-events: none; font: 12px/1.4 'Quicksand', system-ui, sans-serif; color: #eee8ff; }
+#ht-root .ht-box, #ht-bar { pointer-events: auto; }
+#ht-root .ht-box { position: absolute; background: rgba(8, 6, 24, .62); border: 1px solid rgba(160, 120, 255, .45); border-radius: 12px; box-shadow: 0 0 18px rgba(138, 43, 226, .35); backdrop-filter: blur(6px); }
+#ht-root [hidden] { display: none; }
+#ht-root button { all: unset; cursor: pointer; box-sizing: border-box; padding: 4px 9px; border: 1px solid rgba(200, 180, 255, .35); border-radius: 14px; background: rgba(40, 20, 70, .7); text-align: center; }
+#ht-root button:hover, #ht-root button:focus-visible { background: #6b2bb8; }
+#ht-panel { top: 12px; left: 12px; width: 215px; padding: 8px 10px; }
+#ht-root #ht-panel .ht-title { border: 0; background: none; font-weight: 700; padding: 0; width: 100%; display: flex; justify-content: space-between; }
+#ht-panel.collapsed { width: 130px; }
+#ht-panel.collapsed dl { display: none; }
+#ht-panel dl { display: grid; grid-template-columns: auto auto; gap: 2px 8px; margin: 6px 0 0; }
+#ht-panel dt { opacity: .75; } #ht-panel dd { margin: 0; text-align: right; }
+#ht-panel meter { width: 80px; }
+#ht-panel p { margin: 6px 0 0; color: #ffd27a; max-width: 100%; } #ht-panel p:empty { display: none; }
+#ht-camera { top: 12px; right: 12px; width: 240px; padding: 6px; }
+#ht-camera canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #05040c; }
+#ht-camera.no-preview canvas { display: none; }
+#ht-camera div { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; font-size: 10px; justify-content: center; }
+#ht-guide { left: 12px; bottom: 58px; padding: 8px 12px; max-width: 270px; }
+#ht-guide ul { margin: 4px 0 0; padding: 0; list-style: none; }
+#ht-bar { position: absolute; left: 12px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 5px; max-width: calc(100% - 24px); }
+canvas { touch-action: none; }
+@media (max-width: 760px) { #ht-camera { width: 150px; } #ht-camera div { font-size: 9px; } #ht-panel { font-size: 11px; } }
+/* Nút Start phải nằm trên thanh điều khiển */
+#ui-layer { z-index: 250; bottom: 120px; }
+
+/* ---------- Điện thoại ---------- */
+#canvas-container { height: 100dvh; }
+html, body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+#ht-root button { touch-action: manipulation; }
+#ht-panel, #ht-camera { top: max(12px, env(safe-area-inset-top)); }
+#ht-panel, #ht-guide, #ht-bar { left: max(12px, env(safe-area-inset-left)); }
+#ht-camera { right: max(12px, env(safe-area-inset-right)); }
+#ht-camera canvas { aspect-ratio: auto; height: auto; max-height: 30vh; object-fit: contain; }
+#ht-bar { bottom: max(14px, env(safe-area-inset-bottom)); }
+@media (pointer: coarse) {
+  #ht-root button { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+  #ht-root #ht-panel .ht-title { justify-content: space-between; min-height: 30px; }
+  #ht-guide { bottom: 76px; }
+}
+@media (max-width: 760px), (max-height: 500px) {
+  #ht-root #ht-bar span { display: none; }
+  #ht-bar { flex-wrap: nowrap; right: 12px; justify-content: center; gap: 4px; }
+  #ht-root #ht-bar button { flex: 1 1 0; min-width: 0; max-width: 56px; padding: 4px 0; }
+  #ht-camera { width: 120px; }
+  #ht-camera.compact:not(.off) div { display: none; }
+  #ht-root #ht-camera div button { min-height: 32px; font-size: 10px; }
+  #ht-guide { max-height: 55dvh; overflow: auto; }
+}
